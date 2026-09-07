@@ -1,0 +1,7 @@
+data/
+outputs/model.txt
+outputs/oof.csv
+outputs/importance.csv
+__pycache__/
+*.pyc
+.DS_Store
