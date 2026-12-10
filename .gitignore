@@ -7,3 +7,5 @@ __pycache__/
 .DS_Store
 outputs/
 .agents/
+_backup_code_v1/
+GIT_STEPS.md

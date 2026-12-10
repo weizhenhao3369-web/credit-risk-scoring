@@ -12,10 +12,10 @@ from features import build_features
 
 
 def main(n_sample: int = 3000):
-    meta = json.load(open(config.OUT_DIR / "metrics.json"))
+    meta = json.load(open(config.OUT_DIR / "metrics_main.json"))
     df = build_features(pd.read_csv(config.TRAIN_CSV))
     X = df[meta["features"]].sample(min(n_sample, len(df)), random_state=config.SEED)
-    model = lgb.Booster(model_file=str(config.OUT_DIR / "model.txt"))
+    model = lgb.Booster(model_file=str(config.OUT_DIR / "model_main.txt"))
 
     explainer = shap.TreeExplainer(model)
     sv = explainer.shap_values(X)
