@@ -1,29 +1,66 @@
 {
+  "split": {
+    "test_size": 0.2,
+    "seed": 42,
+    "n_folds": 5,
+    "n_dev": 246008,
+    "n_test": 61503,
+    "final_num_boost_round": 561
+  },
   "lightgbm": {
-    "AUC": 0.7667,
-    "KS": 0.3978,
-    "PR_AUC": 0.2518,
-    "ECE": 0.0028,
-    "pred_mean": 0.0802,
-    "actual_rate": 0.0807,
-    "threshold_theory": 0.0566,
-    "threshold_empirical": 0.055,
-    "cost_at_theory": 6049400000,
-    "cost_at_empirical": 6049630000,
-    "train_AUC": 0.8476,
-    "gap_train_minus_oof": 0.0809
+    "cv": {
+      "AUC": 0.7632,
+      "KS": 0.3935,
+      "PR_AUC": 0.2464,
+      "ECE": 0.0028,
+      "pred_mean": 0.0801,
+      "actual_rate": 0.0807,
+      "threshold_theory": 0.0566,
+      "threshold_empirical": 0.055,
+      "cost_at_theory": 4881550000,
+      "cost_at_empirical": 4868640000,
+      "train_AUC": 0.8518,
+      "gap_train_minus_oof": 0.0886
+    },
+    "test": {
+      "AUC": 0.7698,
+      "KS": 0.4051,
+      "PR_AUC": 0.2598,
+      "ECE": 0.0024,
+      "pred_mean": 0.0802,
+      "actual_rate": 0.0807,
+      "threshold_theory": 0.0566,
+      "cost_at_theory": 1194450000,
+      "threshold_from_dev": 0.055,
+      "cost_at_threshold_from_dev": 1195820000,
+      "cost_approve_all": 2482500000
+    }
   },
   "logistic": {
-    "AUC": 0.7411,
-    "KS": 0.3584,
-    "PR_AUC": 0.2207,
-    "ECE": 0.0009,
-    "pred_mean": 0.0807,
-    "actual_rate": 0.0807,
-    "threshold_theory": 0.0566,
-    "threshold_empirical": 0.055,
-    "cost_at_theory": 6487930000,
-    "cost_at_empirical": 6480830000
+    "cv": {
+      "AUC": 0.7408,
+      "KS": 0.3582,
+      "PR_AUC": 0.2191,
+      "ECE": 0.0008,
+      "pred_mean": 0.0807,
+      "actual_rate": 0.0807,
+      "threshold_theory": 0.0566,
+      "threshold_empirical": 0.055,
+      "cost_at_theory": 5183900000,
+      "cost_at_empirical": 5178620000
+    },
+    "test": {
+      "AUC": 0.7419,
+      "KS": 0.3602,
+      "PR_AUC": 0.2278,
+      "ECE": 0.0021,
+      "pred_mean": 0.0804,
+      "actual_rate": 0.0807,
+      "threshold_theory": 0.0566,
+      "cost_at_theory": 1295330000,
+      "threshold_from_dev": 0.055,
+      "cost_at_threshold_from_dev": 1294300000
+    }
   },
   "features": [
     "NAME_CONTRACT_TYPE",
