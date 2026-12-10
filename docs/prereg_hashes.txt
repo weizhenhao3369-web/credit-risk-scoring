@@ -1,0 +1,12 @@
+450bfc2c3e137ba64a802ff4becd37aac58c5794eaef073a5184d238dcea811f  train.py
+b571bf3f196cc7c0fdbc42f2d7ed2b8521045d36dd926bb6b41f462d3d2443fe  config.py
+e01ca523492c1ab62a1a043966464060882eea9e0533ba21201a14df25beceb0  docs/holdout_plan.md
+52e96b895b1112e1c853f670e58372719c8441c5ed1c57ac2f7fad559d784f5f  data/application_train.csv
+2026-12-10T14:13:54Z before any run on real data
+
+注記（2026-12-10、テスト実行後に追記）:
+- 上のハッシュ値は、テスト用データを評価する直前の train.py / config.py / docs/holdout_plan.md のもの。
+- その後、train.py はパラメータと分割を関数（get_params, split_dev_test）にまとめ、run_cv に cv_seed 引数を足した。
+  設定の値は変えていない。seed_stability.py の種 42 で、同じ検証 AUC（0.7632）が再現できることを確認した。
+- docs/holdout_plan.md には、末尾に「追加」の節を足した。
+- このため、リポジトリにある現在のファイルのハッシュ値は、上の値とは一致しない。
