@@ -1,13 +1,13 @@
 """校正の図（予測確率 vs 実際のデフォルト率）を作る
 
 使い方（リポジトリのルートで）：
-    python train.py --with_spw
-    cp outputs/oof.csv outputs/oof_with_spw.csv  # 旧設定（重み付けあり）の OOF を退避
+    python train.py --with_spw                   # 旧設定（重み付けあり）
     python train.py                              # 本設定（重み付けなし）
     python scripts/plot_calibration.py           # → docs/calibration.png
 
-outputs/oof_main.csv（なければ oof.csv）の列 y（正解 0/1）と oof（OOF 予測確率）を使う。
-outputs/oof_with_spw.csv（なければ oof_spw.csv）がなければ、本設定の 1 本だけを描く。
+テスト用（ホールドアウト 20%）の予測を使う。
+outputs/test_pred_main.csv の列 y（正解 0/1）と pred（最終モデルの予測確率）を読む。
+outputs/test_pred_with_spw.csv がなければ、本設定の 1 本だけを描く。
 """
 import argparse
 from pathlib import Path
@@ -17,8 +17,8 @@ import pandas as pd
 
 ROOT = Path(__file__).resolve().parents[1]
 INK, MUTED, GRID, SURFACE = "#0b0b0b", "#52514e", "#e7e6e2", "#fcfcfb"
-SERIES = [(("oof_main.csv", "oof.csv"), "No class weight (final)", "#2a78d6"),
-          (("oof_with_spw.csv", "oof_spw.csv"), "scale_pos_weight (initial)", "#eb6834")]
+SERIES = [(("test_pred_main.csv",), "No class weight (final)", "#2a78d6"),
+          (("test_pred_with_spw.csv",), "scale_pos_weight (initial)", "#eb6834")]
 
 
 def calibration_points(y, p, bins=10):
@@ -49,14 +49,14 @@ def main():
         if path is None:
             continue
         oof = pd.read_csv(path)
-        g, ece = calibration_points(oof["y"].to_numpy(), oof["oof"].to_numpy())
+        g, ece = calibration_points(oof["y"].to_numpy(), oof["pred"].to_numpy())
         ax.plot(g["pred"], g["actual"], color=color, linewidth=1.8, marker="o", markersize=5,
                 markeredgecolor=SURFACE, markeredgewidth=1.2, label=f"{label}  ECE {ece:.3f}")
-        print(f"{label:<28} ECE = {ece:.4f}   予測平均 {oof['oof'].mean():.4f} / 実際 {oof['y'].mean():.4f}")
+        print(f"{label:<28} ECE = {ece:.4f}   予測平均 {oof['pred'].mean():.4f} / 実際 {oof['y'].mean():.4f}")
         top = max(top, g["pred"].max(), g["actual"].max())
         found += 1
     if not found:
-        raise SystemExit(f"{args.outputs} に oof.csv がありません。先に python train.py を実行してください。")
+        raise SystemExit(f"{args.outputs} に test_pred_main.csv がありません。先に python train.py を実行してください。")
 
     lim = top * 1.05
     ax.plot([0, lim], [0, lim], color=MUTED, linewidth=1, linestyle=(0, (4, 3)))
@@ -68,7 +68,7 @@ def main():
     ax.yaxis.set_major_formatter(PercentFormatter(1.0, decimals=0))
     ax.set_xlabel("Mean predicted default probability (10 equal-size bins)", color=MUTED, fontsize=9)
     ax.set_ylabel("Actual default rate", color=MUTED, fontsize=9)
-    ax.set_title("Calibration of out-of-fold predictions", loc="left", fontsize=11, color=INK)
+    ax.set_title("Calibration on the held-out test set (20%)", loc="left", fontsize=11, color=INK)
     ax.grid(color=GRID, linewidth=0.8)
     for side in ("top", "right"):
         ax.spines[side].set_visible(False)

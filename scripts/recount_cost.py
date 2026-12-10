@@ -8,10 +8,10 @@ def count_cells(ys, preds):
         row[p] = row.get(p, 0) + 1
     return table
 def main():
-    df = pd.read_csv("outputs/oof_main.csv")
+    df = pd.read_csv("outputs/test_pred_main.csv")
     ys = df["y"].tolist()
-    probs = df["oof"].tolist()
-
+    probs = df["pred"].tolist()
+    
     th = COST_FP / (COST_FP + COST_FN)
     preds = [1 if p >= th else 0 for p in probs]
     table = count_cells(ys, preds)
